@@ -44,6 +44,9 @@ def loja(request, filtro=None):
             produtos = produtos.filter(categoria__slug=dados.get("categoria"))
     itens = ItemEstoque.objects.filter(produto__in=produtos, quantidade__gt=0)  
     tamanhos = itens.values_list('tamanho', flat=True).distinct()
+    cores = Cor.objects.filter(
+        id__in=itens.values_list('cor_id', flat=True)
+    ).order_by('nome')
     ids_categorias = produtos.values_list('categoria__id', flat=True).distinct()
     categorias=Categoria.objects.filter(id__in=ids_categorias)
     ##minimo, maximo= preco_minimo_maximo(produtos)
@@ -54,6 +57,7 @@ def loja(request, filtro=None):
         'minimo': Produto.objects.order_by('preco').first().preco if produtos else 0,
         'maximo': Produto.objects.order_by('-preco').first().preco if produtos else 1000,
         'tamanhos': tamanhos,
+        'cores': cores,
         'categorias': categorias
     }
     

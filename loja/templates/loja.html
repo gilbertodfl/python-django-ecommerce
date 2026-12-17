@@ -84,17 +84,21 @@
 
         <div class="menu__expansivel-conteudo">
           <div class="menu__cores">
+            {% for cor in cores %}
             <div class="menu__cor">
-              <div class="menu__cor-quadrado"></div>
-              <div class="menu__cor-texto">Azul</div>
+              <div
+                class="menu__cor-quadrado"
+                style="background-color: {{ cor.codigo }}"
+              ></div>
+              <div class="menu__cor-texto">{{ cor.nome }}</div>
               <input
                 class="menu__checkbox"
                 type="checkbox"
-                name="Azul"
-                value="Azul"
+                name="{{cor}}"
+                value="{{cor}}"
               />
             </div>
-
+            {% endfor %}
             </div>
           </div>
         </div>
