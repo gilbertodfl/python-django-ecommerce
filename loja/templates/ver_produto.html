@@ -89,7 +89,7 @@
               <p class="s-produto__descricao-titulo">Descrição do produto</p>
               <div class="s-produto__descricao-textos">
                 <p>
-                  descrição: {{produto.nome}}
+                  DESCRIÇÃO: {{produto.nome}}
                 </p>
                 <p>
                   COMPOSIÇÃO <br />
@@ -103,35 +103,36 @@
             </div>
           </div>
         </section>
-  
-        <section class="similares">
-          <h2 class="similares__titulo">
-            Gostou desse produto? Veja itens similares
-          </h2>
-  
-          <div class="similares__container">
-            {% for similar in similares%}
-            <a
-              href="{% url 'ver_produto' similar.id %}"
-              class="produto"
-            >
-              <div class="produto__imagem">
-                <img
-                  src="{{ similar.imagem.url }}"
-                  alt="{{ similar.nome }}"
-                />
-              </div>
-              <div class="produto__textos">
-                <p class="produto__titulo">{{ similar.nome }}</p>
-                <div class="produto__preco">
-                  <p class="produto__avista">R$ {{ similar.preco }}</sup></p>
+        {% if similares %}
+          <section class="similares">
+            <h2 class="similares__titulo">
+              Gostou desse produto? Veja itens similares
+            </h2>
+    
+            <div class="similares__container">
+              {% for similar in similares%}
+              <a
+                href="{% url 'ver_produto' similar.id %}"
+                class="produto"
+              >
+                <div class="produto__imagem">
+                  <img
+                    src="{{ similar.imagem.url }}"
+                    alt="{{ similar.nome }}"
+                  />
                 </div>
-              </div>
-            </a>
-            {% endfor %}
-  
-  
-          </div>
-        </section>
+                <div class="produto__textos">
+                  <p class="produto__titulo">{{ similar.nome }}</p>
+                  <div class="produto__preco">
+                    <p class="produto__avista">R$ {{ similar.preco }}</sup></p>
+                  </div>
+                </div>
+              </a>
+              {% endfor %}
+    
+    
+            </div>
+          </section>
+        {% endif %}
       </main>    
 {% endblock %}

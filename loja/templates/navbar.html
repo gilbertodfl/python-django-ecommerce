@@ -20,12 +20,12 @@
 
       <ul class="cabecalho__lista">
         {% for categoria in categorias_navegacao %}
-        <li>  {# ← cada categoria é um <li> #}
+        <li class="cabecalho__item-lista">  {# ← cada categoria é um <li> #}
             <a class="cabecalho__link" href="{% url 'loja' categoria.slug %}">
                 {{ categoria.nome }}
             </a>
       
-            <div >
+            <div class="cabecalho__expansao-tipos">
                 <ul class="cabecalho__lista cabecalho__lista--tipo">
                     {% for tipo in tipos_navegacao %}
                     <li>
