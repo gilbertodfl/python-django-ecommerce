@@ -1387,7 +1387,7 @@ img {
     flex-flow: row nowrap;
     align-items: center;
     justify-content: start;
-    gap: .6rem
+    gap: .8rem
 }
 
 .menu__fechar-filtro {
@@ -1414,7 +1414,7 @@ img {
     flex-flow: row nowrap;
     align-items: center;
     justify-content: space-between;
-    gap: .6rem
+    gap: .8rem
 }
 
 .menu__controles {

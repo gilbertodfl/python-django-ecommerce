@@ -26,6 +26,13 @@ python3 manage.py  migrate   
 
 python3 manage.py  runserver 
 
+### Principais links deste projeto: 
+    http://127.0.0.1:8000/loja
+    http://127.0.0.1:8000/admin
+
+    ## este abaixo só funciona se o usuário for parte do grupo 'equipe'
+    http://127.0.0.1:8000/gerenciarloja/
+    
 ### CONFIGURE O GIT
 
 git init .
@@ -257,7 +264,7 @@ EMAIL\_HOST\_USER = os.environ.get('EMAIL\_HOST\_USER')
 EMAIL\_HOST\_PASSWORD = os.environ.get('EMAIL\_HOST\_PASSWORD')  
 \`\`\`
 
-### MERCADO PAGO
+# MERCADO PAGO
 
 [https://www.mercadopago.com.br/developers/pt](https://www.mercadopago.com.br/developers/pt)
 
@@ -265,6 +272,8 @@ EMAIL\_HOST\_PASSWORD = os.environ.get('EMAIL\_HOST\_PASSWORD')
 
 [https://github.com/mercadopago/sdk-python](https://github.com/mercadopago/sdk-python)
 
+### criando a conta de teste
+https://www.mercadopago.com.br/developers/panel/app
 criar preferência:
 
 [https://www.mercadopago.com.br/developers/pt/reference/online-payments/checkout-pro/preferences/create-preference/post](https://www.mercadopago.com.br/developers/pt/reference/online-payments/checkout-pro/preferences/create-preference/post)
@@ -275,10 +284,11 @@ pip3 install mercadopago
 
 No caso você tem que pegar o token do MERCADO PAGO:
 
-```plaintext
 ## Instale antes:
-## pip3 install python-dotenv mercadopago
-
+```plaintext
+pip3 install python-dotenv mercadopago
+```
+```python
 
 import mercadopago
 from mercadopago.resources import preference
@@ -312,16 +322,17 @@ preference_response = sdk.preference().create(preference_data)
 preference= preference_response["response"]
 print (preference_response)
 ```
+## Testando
+ Para testar no comando de linha, abra um terminal e na pasta onde está este arquivo execute assim:_
+```bash
+python3 api\_mercadopago.py_
+```
 
-_\## Para testar no comando de linha, abra um terminal e na pasta onde está este arquivo execute assim:_
+Lembre-se de abrir como anônimo para dar certo._
 
-_python3 api\_mercadopago.py_
+o legal deste print, é que se copiarmos a url de init\_point, e colarmos no navegador como anônimo, ele vai abrir a tela de pagamento do MercadoPago, onde podemos testar o processo de pagamento._
 
-_\## Lembre-se de abrir como anônimo para dar certo._
-
-_\## o legal deste print, é que se copiarmos a url de init\_point, e colarmos no navegador como anônimo, ele vai abrir a tela de pagamento do MercadoPago, onde podemos testar o processo de pagamento._
-
-_\## como queremos pegar o link para o pagamento, então vamos fazer assim:_
+### como queremos pegar o link para o pagamento, então vamos fazer assim:_
 
 link\_pagamento = preference\["init\_point"\]
 
@@ -329,15 +340,15 @@ print("Link para pagamento:", link\_pagamento)
 
 \_## saída: Link para pagamento: https://www.mercadopago.com.br/checkout/v1/redirect?pref_id=3281994042-50624590-76e1-4b40-a2d2-978dbab63534\_
 
-_\## pegando o id\_pagamento:_
+## pegando o id\_pagamento:_
 
-_\## aqui estamos pegando o id do pagamento, que é o pref\_id que está presente na url de init\_point._
+### aqui estamos pegando o id do pagamento, que é o pref\_id que está presente na url de init\_point._
 
 id\_pagamento=link\_pagamento\["response"\]\["id"\]
 
 print ("id pagamento:", id\_pagamento)
 
-SMTP COM GMAIL
+## SMTP COM GMAIL
 
 Configure o settings.py
 
